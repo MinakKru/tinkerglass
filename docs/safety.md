@@ -126,7 +126,8 @@ Known gaps: an interrupted charger boot can lose the trigger. Switched off on US
 boots into charger mode, where the stock reader consumes the trigger at ~5 s and `tgd boot`
 plants it again milliseconds later; powering on within that window leaves the next boots stock
 until a host session (`tg arm`, `tg start`) plants it again. Safe, but boot start stops, and on the
-goggles nothing says so; `tg status` ("NO TRIGGER planted") and the app do.
+goggles nothing says so; `tg status` ("NO TRIGGER planted") and the app do, unless their shell may not
+even search the trigger's folder.
 Also: the unit once panicked (`hung_task`, the only panic in more than a hundred recorded
 boots) about two minutes after an install had restarted the UI twice within two seconds: DJI
 daemons hung in `optee_open_session` from 10 s after a stock `dji_glasses` was SIGKILLed 1.5 s

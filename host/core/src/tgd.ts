@@ -13,7 +13,7 @@ export interface TgdStatus {
   mods?: { id: string; version: string; kind: "core" | "mod" }[];
   other_versions: string[];
   boot_start_installed: boolean;
-  /** the /cache trigger is planted for the next boot; null: there, but not readable for the server
+  /** the /cache trigger is planted for the next boot; null: unknown, the server may not read it
    *  (goggles that stay enforcing) */
   boot_trigger: boolean | null;
   armed: boolean;
