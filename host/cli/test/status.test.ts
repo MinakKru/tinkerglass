@@ -33,6 +33,8 @@ test("status: a temporary install, a paused or killed boot start and a crash are
   assert.match(text, /^ {2}boot start {2}● armed, 1\/2 failed starts\n {14}from the \/vendor install/m);
   assert.match(text, /^── Attention ─+\n {2}! the last crash points at qol$/m);
   assert.match(statusText(status({ disabled: true }), fw), /^ {2}boot start {2}● NEVER$/m);
+  assert.match(statusText(status({ armed: true, boot_trigger: false }), fw), /^ {2}boot start {2}● armed, 0\/2 failed starts\n {14}NO TRIGGER planted: tg boot on$/m);
+  assert.doesNotMatch(statusText(status({ armed: true, boot_trigger: null }), fw), /TRIGGER/, "there, but not readable");
 });
 
 test("status: not installed, and many mods fill columns within the width", () => {
